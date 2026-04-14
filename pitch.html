@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GlowTide — Investor Pitch Deck</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><radialGradient id='g' cx='50%25' cy='50%25'><stop offset='0%25' stop-color='%2300E5FF'/><stop offset='100%25' stop-color='%230A1628'/></radialGradient></defs><circle cx='50' cy='50' r='48' fill='%230A1628'/><circle cx='50' cy='50' r='20' fill='url(%23g)' opacity='0.9'/><circle cx='50' cy='50' r='12' fill='%2300E5FF' opacity='0.7'/><circle cx='50' cy='50' r='5' fill='white'/></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@300;400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ===== RESET ===== */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Inter', sans-serif;
+  background: #0A1628; color: #fff;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+h1, h2, h3, h4, h5 { font-family: 'Plus Jakarta Sans', sans-serif; }
+.accent { font-family: 'Space Grotesk', monospace; }
+
+/* ===== SLIDE SYSTEM ===== */
+.slide {
+  width: 100vw; min-height: 100vh;
+  display: flex; align-items: center; justify-content: center;
+  position: relative; overflow: hidden;
+  padding: 60px 80px;
+}
+.slide-inner {
+  max-width: 1200px; width: 100%; position: relative; z-index: 3;
+}
+
+/* ===== NAVIGATION ===== */
+.deck-nav {
+  position: fixed; right: 30px; top: 50%; transform: translateY(-50%);
+  z-index: 100; display: flex; flex-direction: column; gap: 8px;
+}
+.deck-nav a {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: rgba(255,255,255,0.2); display: block;
+  transition: all 0.3s; text-indent: -9999px;
+}
+.deck-nav a:hover, .deck-nav a.active {
+  background: #00E5FF; transform: scale(1.3);
+}
+.slide-counter {
+  position: fixed; bottom: 30px; right: 40px; z-index: 100;
+  font-family: 'Space Grotesk', monospace; font-size: 0.8rem;
+  color: rgba(255,255,255,0.3); letter-spacing: 2px;
+}
+.slide-logo {
+  position: fixed; top: 30px; left: 40px; z-index: 100;
+  font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800;
+  font-size: 1.1rem; color: rgba(255,255,255,0.4);
+  text-decoration: none;
+}
+.slide-logo span { color: rgba(0,229,255,0.6); }
+.key-hint {
+  position: fixed; bottom: 30px; left: 40px; z-index: 100;
+  font-size: 0.7rem; color: rgba(255,255,255,0.2);
+  display: flex; gap: 16px; align-items: center;
+}
+.key-hint kbd {
+  padding: 2px 8px; border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 4px; font-family: 'Space Grotesk', monospace;
+}
+
+/* ===== BACKGROUNDS ===== */
+.bg-gradient-1 { background: linear-gradient(135deg, #0A1628, #0d2137, #0A1628); }
+.bg-gradient-2 { background: linear-gradient(135deg, #0A1628, #071a2c, #0f1f35); }
+.bg-gradient-3 { background: linear-gradient(180deg, #0A1628, #081c30); }
+.bg-dark { background: #060f1c; }
+.bg-cyan-subtle { background: linear-gradient(135deg, #0A1628, #0a2035); }
+
+.slide-bg-img {
+  position: absolute; inset: 0; z-index: 1;
+}
+.slide-bg-img img {
+  width: 100%; height: 100%; object-fit: cover;
+}
+.slide-bg-img::after {
+  content: ''; position: absolute; inset: 0;
+}
+.overlay-dark::after { background: rgba(10,22,40,0.82); }
+.overlay-left::after { background: linear-gradient(90deg, rgba(10,22,40,0.95) 0%, rgba(10,22,40,0.95) 50%, rgba(10,22,40,0.3) 100%); }
+.overlay-heavy::after { background: rgba(10,22,40,0.88); }
+
+/* ===== COMMON ELEMENTS ===== */
+.tag {
+  display: inline-block; padding: 6px 16px; border-radius: 50px;
+  background: rgba(0,229,255,0.1); border: 1px solid rgba(0,229,255,0.25);
+  font-family: 'Space Grotesk', monospace;
+  font-size: 0.7rem; font-weight: 600; color: #00E5FF;
+  text-transform: uppercase; letter-spacing: 2px; margin-bottom: 24px;
+}
+.text-cyan { color: #00E5FF; }
+.text-teal { color: #00897B; }
+.text-sand { color: #F5E6C8; }
+.text-muted { color: rgba(255,255,255,0.45); }
+.text-gradient {
+  background: linear-gradient(135deg, #00E5FF, #00897B);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.hero-number {
+  font-family: 'Space Grotesk', monospace;
+  font-weight: 700; line-height: 1;
+}
+.divider {
+  width: 60px; height: 3px; border-radius: 2px;
+  background: linear-gradient(90deg, #00E5FF, #00897B);
+  margin: 24px 0;
+}
+
+/* ===== PROGRESSIVE REVEAL ===== */
+.reveal { opacity: 0; transform: translateY(20px); transition: all 0.6s ease; }
+.reveal.show { opacity: 1; transform: translateY(0); }
+.reveal-delay-1 { transition-delay: 0.15s; }
+.reveal-delay-2 { transition-delay: 0.3s; }
+.reveal-delay-3 { transition-delay: 0.45s; }
+.reveal-delay-4 { transition-delay: 0.6s; }
+.reveal-delay-5 { transition-delay: 0.75s; }
+.reveal-delay-6 { transition-delay: 0.9s; }
+
+/* ===== SLIDE 1: COVER ===== */
+.cover-content { text-align: center; }
+.cover-content h1 {
+  font-size: clamp(3rem, 7vw, 6rem);
+  font-weight: 800; letter-spacing: -3px; line-height: 1;
+  margin-bottom: 24px;
+}
+.cover-tagline {
+  font-size: clamp(1.1rem, 2vw, 1.4rem);
+  color: rgba(255,255,255,0.6); font-weight: 300;
+  max-width: 600px; margin: 0 auto 48px; line-height: 1.6;
+}
+.cover-meta {
+  display: flex; gap: 40px; justify-content: center;
+  font-size: 0.8rem; color: rgba(255,255,255,0.35);
+  font-family: 'Space Grotesk', monospace; letter-spacing: 1px;
+}
+
+/* ===== SLIDE 2: PROBLEM ===== */
+.split-layout {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 80px;
+  align-items: center;
+}
+.split-layout.reverse { grid-template-columns: 1fr 1fr; }
+.big-stat {
+  font-family: 'Space Grotesk', monospace;
+  font-size: clamp(4rem, 9vw, 8rem);
+  font-weight: 700; color: #00E5FF; line-height: 1;
+  margin-bottom: 16px;
+}
+.big-stat-label {
+  font-size: 1.1rem; color: rgba(255,255,255,0.5); line-height: 1.6;
+}
+
+/* ===== CSS CHARTS ===== */
+.bar-chart {
+  display: flex; align-items: flex-end; gap: 16px;
+  height: 220px; padding-top: 20px;
+}
+.bar-col { display: flex; flex-direction: column; align-items: center; flex: 1; height: 100%; justify-content: flex-end; }
+.bar {
+  width: 100%; border-radius: 8px 8px 4px 4px;
+  position: relative; transition: height 1s ease;
+  min-width: 32px;
+}
+.bar-cyan { background: linear-gradient(180deg, #00E5FF, #00897B); }
+.bar-muted { background: rgba(255,255,255,0.1); }
+.bar-sand { background: linear-gradient(180deg, #F5E6C8, #c4a882); }
+.bar .bar-val {
+  position: absolute; top: -28px; left: 50%; transform: translateX(-50%);
+  font-family: 'Space Grotesk', monospace; font-size: 0.8rem;
+  font-weight: 600; color: #00E5FF; white-space: nowrap;
+}
+.bar-label {
+  margin-top: 10px; font-size: 0.7rem; color: rgba(255,255,255,0.4);
+  text-align: center; font-weight: 500; text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.donut-container {
+  display: flex; gap: 40px; align-items: center;
+}
+.donut {
+  width: 180px; height: 180px; border-radius: 50%;
+  background: conic-gradient(
+    #00E5FF 0% 40%,
+    #00897B 40% 60%,
+    #F5E6C8 60% 78%,
+    rgba(255,255,255,0.1) 78% 90%,
+    rgba(255,255,255,0.05) 90% 100%
+  );
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.donut-inner {
+  width: 110px; height: 110px; border-radius: 50%;
+  background: #0A1628; display: flex; align-items: center;
+  justify-content: center; flex-direction: column;
+}
+.donut-inner .hero-number { font-size: 1.8rem; color: #00E5FF; }
+.donut-inner span { font-size: 0.6rem; color: rgba(255,255,255,0.4); text-transform: uppercase; letter-spacing: 1px; margin-top: 2px; }
+.donut-legend { display: flex; flex-direction: column; gap: 12px; }
+.legend-item { display: flex; align-items: center; gap: 10px; font-size: 0.85rem; color: rgba(255,255,255,0.6); }
+.legend-dot { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
+
+/* ===== METRICS GRID ===== */
+.metrics-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 2px; margin-top: 48px; border-radius: 16px; overflow: hidden;
+}
+.metric-card {
+  background: rgba(255,255,255,0.03); padding: 40px 28px;
+  text-align: center;
+}
+.metric-card .hero-number {
+  font-size: 2.8rem; color: #00E5FF; margin-bottom: 8px;
+}
+.metric-card p {
+  font-size: 0.8rem; color: rgba(255,255,255,0.45);
+  text-transform: uppercase; letter-spacing: 1px;
+}
+
+/* ===== TIMELINE ===== */
+.timeline {
+  display: flex; gap: 0; margin-top: 48px;
+}
+.timeline-phase {
+  flex: 1; padding: 32px 24px; position: relative;
+  border-left: 2px solid rgba(0,229,255,0.2);
+}
+.timeline-phase:first-child { border-left: 2px solid #00E5FF; }
+.timeline-dot {
+  width: 14px; height: 14px; border-radius: 50%;
+  background: #00E5FF; position: absolute;
+  left: -8px; top: 32px;
+}
+.timeline-phase h4 { font-size: 1rem; font-weight: 700; margin-bottom: 6px; }
+.timeline-phase .phase-period {
+  font-family: 'Space Grotesk', monospace; font-size: 0.7rem;
+  color: #00E5FF; margin-bottom: 12px; letter-spacing: 1px;
+}
+.timeline-phase p { font-size: 0.8rem; color: rgba(255,255,255,0.45); line-height: 1.5; }
+
+/* ===== TEAM GRID ===== */
+.team-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 24px; margin-top: 48px;
+}
+.team-card {
+  text-align: center; padding: 32px 16px;
+  border-radius: 16px; background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.05);
+}
+.team-avatar {
+  width: 72px; height: 72px; border-radius: 50%;
+  background: linear-gradient(135deg, #00E5FF, #00897B);
+  margin: 0 auto 16px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem; font-weight: 700; color: #0A1628;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+.team-card h4 { font-size: 0.95rem; font-weight: 700; margin-bottom: 4px; }
+.team-card p { font-size: 0.75rem; color: rgba(255,255,255,0.4); }
+
+/* ===== ASK SLIDE ===== */
+.ask-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 40px;
+  margin-top: 48px;
+}
+.ask-card {
+  padding: 40px; border-radius: 20px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.06);
+}
+.ask-card h3 { font-size: 1.5rem; font-weight: 700; margin-bottom: 24px; }
+.ask-item {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,0.06);
+  font-size: 0.9rem;
+}
+.ask-item:last-child { border-bottom: none; }
+.ask-item span:first-child { color: rgba(255,255,255,0.6); }
+.ask-item span:last-child { font-family: 'Space Grotesk', monospace; font-weight: 600; color: #00E5FF; }
+
+/* Horizontal bar chart */
+.h-bar-chart { margin-top: 24px; }
+.h-bar-row {
+  display: flex; align-items: center; gap: 12px;
+  margin-bottom: 16px;
+}
+.h-bar-label { width: 100px; font-size: 0.8rem; color: rgba(255,255,255,0.5); text-align: right; }
+.h-bar-track { flex: 1; height: 24px; background: rgba(255,255,255,0.05); border-radius: 6px; overflow: hidden; }
+.h-bar-fill {
+  height: 100%; border-radius: 6px;
+  background: linear-gradient(90deg, #00E5FF, #00897B);
+  display: flex; align-items: center; justify-content: flex-end;
+  padding-right: 10px; font-family: 'Space Grotesk', monospace;
+  font-size: 0.7rem; font-weight: 600; color: #0A1628;
+  transition: width 1s ease;
+}
+
+/* ===== LESSONS SLIDE ===== */
+.lessons-grid {
+  display: grid; grid-template-columns: 1fr; gap: 18px;
+  max-width: 800px; margin: 0 auto; margin-top: 48px;
+}
+.lesson-item {
+  display: flex; gap: 20px; align-items: flex-start;
+  padding: 20px 28px; border-radius: 14px;
+  background: rgba(255,255,255,0.03);
+  border-left: 3px solid #00E5FF;
+  transition: all 0.4s;
+}
+.lesson-item:hover {
+  background: rgba(0,229,255,0.05);
+  transform: translateX(6px);
+}
+.lesson-num {
+  font-family: 'Space Grotesk', monospace;
+  font-size: 1.2rem; font-weight: 700; color: #00E5FF;
+  flex-shrink: 0; width: 28px;
+}
+.lesson-text {
+  font-size: 0.95rem; line-height: 1.6; color: rgba(255,255,255,0.7);
+}
+.lesson-text strong { color: #fff; }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+  .slide { padding: 40px; }
+  .split-layout { grid-template-columns: 1fr; gap: 40px; }
+  .metrics-grid { grid-template-columns: 1fr 1fr; }
+  .team-grid { grid-template-columns: 1fr 1fr; }
+  .ask-grid { grid-template-columns: 1fr; }
+  .timeline { flex-direction: column; }
+}
+@media (max-width: 768px) {
+  .slide { padding: 24px; }
+  .metrics-grid { grid-template-columns: 1fr; }
+  .team-grid { grid-template-columns: 1fr; }
+  .deck-nav { display: none; }
+  .cover-meta { flex-direction: column; gap: 8px; }
+  .bar-chart { height: 160px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Fixed elements -->
+<a href="#slide-1" class="slide-logo">Glow<span>Tide</span></a>
+<div class="key-hint"><kbd>&darr;</kbd> scroll to navigate</div>
+<div class="slide-counter" id="slideCounter">01 / 12</div>
+<nav class="deck-nav" id="deckNav"></nav>
+
+<!-- =================== SLIDE 1: COVER =================== -->
+<section class="slide" id="slide-1">
+  <div class="slide-bg-img overlay-dark">
+    <img src="https://images.unsplash.com/photo-1505118380757-91f5f5632de0?w=1920&q=80" alt="Bahamas waters">
+  </div>
+  <div class="slide-inner cover-content">
+    <div class="tag reveal">Seed Round — $2.5M</div>
+    <h1 class="reveal reveal-delay-1">Glow<span class="text-cyan">Tide</span></h1>
+    <p class="cover-tagline reveal reveal-delay-2">
+      Turning the Bahamas' bioluminescent bays into<br>sustainable livelihoods — powered by data.
+    </p>
+    <div class="cover-meta reveal reveal-delay-3">
+      <span>B-CORP SOCIAL ENTERPRISE</span>
+      <span>NASSAU, BAHAMAS</span>
+      <span>APRIL 2026</span>
+    </div>
+  </div>
+</section>
+
+<!-- =================== SLIDE 2: THE PROBLEM =================== -->
+<section class="slide bg-gradient-1" id="slide-2">
+  <div class="slide-inner">
+    <div class="split-layout">
+      <div>
+        <div class="tag reveal">The Problem</div>
+        <div class="big-stat reveal reveal-delay-1">87%</div>
+        <p class="big-stat-label reveal reveal-delay-2" style="max-width:420px;">
+          of Bahamas tourism revenue concentrates in Nassau.<br><br>
+          <strong style="color:#fff;">15,000 Out Island residents</strong> sit beside some of Earth's rarest bioluminescent bays — with no way to monetise them.
+        </p>
+      </div>
+      <div class="reveal reveal-delay-3">
+        <div class="bar-chart">
+          <div class="bar-col">
+            <div class="bar bar-cyan" style="height:87%"><span class="bar-val">$5.6B</span></div>
+            <div class="bar-label">Nassau</div>
+          </div>
+          <div class="bar-col">
+            <div class="bar bar-muted" style="height:8%"><span class="bar-val">$0.5B</span></div>
+            <div class="bar-label">Exuma</div>
+          </div>
+          <div class="bar-col">
+            <div class="bar bar-muted" style="height:3%"><span class="bar-val">$0.2B</span></div>
+            <div class="bar-label">Andros</div>
+          </div>
+          <div class="bar-col">
+            <div class="bar bar-muted" style="height:2%"><span class="bar-val">$0.1B</span></div>
+            <div class="bar-label">Other</div>
+          </div>
+        </div>
+        <p style="font-size:0.7rem;color:rgba(255,255,255,0.3);margin-top:16px;text-align:center;">Tourism Revenue Distribution, Bahamas</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =================== SLIDE 3: PAIN POINTS =================== -->
+<section class="slide" id="slide-3">
+  <div class="slide-bg-img overlay-left">
+    <img src="https://images.unsplash.com/photo-1559128010-7c1ad6e1b6a5?w=1920&q=80" alt="Coastal community">
+  </div>
+  <div class="slide-inner">
+    <div class="split-layout">
+      <div>
+        <div class="tag reveal">Why Now</div>
+        <h2 style="font-size:clamp(2rem,4vw,3rem);font-weight:800;letter-spacing:-1px;line-height:1.1;margin-bottom:20px;" class="reveal reveal-delay-1">
+          Fish stocks down.<br>Communities stuck.<br><span class="text-cyan">Light untapped.</span>
+        </h2>
+        <div class="divider reveal reveal-delay-2"></div>
+        <div style="display:flex;flex-direction:column;gap:20px;margin-top:24px;">
+          <div class="reveal reveal-delay-2" style="display:flex;gap:16px;align-items:flex-start;">
+            <span class="accent" style="color:#00E5FF;font-size:1.5rem;font-weight:700;line-height:1;">01</span>
+            <div>
+              <strong style="font-size:0.95rem;">40% decline in fish stocks</strong>
+              <p style="font-size:0.8rem;color:rgba(255,255,255,0.45);margin-top:4px;">Overfishing + coral bleaching crushing primary livelihoods</p>
+            </div>
+          </div>
+          <div class="reveal reveal-delay-3" style="display:flex;gap:16px;align-items:flex-start;">
+            <span class="accent" style="color:#00E5FF;font-size:1.5rem;font-weight:700;line-height:1;">02</span>
+            <div>
+              <strong style="font-size:0.95rem;">Zero booking infrastructure</strong>
+              <p style="font-size:0.8rem;color:rgba(255,255,255,0.45);margin-top:4px;">No platforms, no tools, no market access for bioluminescence tours</p>
+            </div>
+          </div>
+          <div class="reveal reveal-delay-4" style="display:flex;gap:16px;align-items:flex-start;">
+            <span class="accent" style="color:#00E5FF;font-size:1.5rem;font-weight:700;line-height:1;">03</span>
+            <div>
+              <strong style="font-size:0.95rem;">Unpredictable glow = bad reviews</strong>
+              <p style="font-size:0.8rem;color:rgba(255,255,255,0.45);margin-top:4px;">No data means tourists arrive on dim nights, killing demand</p>
+            </div>
+          </div>
+          <div class="reveal reveal-delay-5" style="display:flex;gap:16px;align-items:flex-start;">
+            <span class="accent" style="color:#00E5FF;font-size:1.5rem;font-weight:700;line-height:1;">04</span>
+            <div>
+              <strong style="font-size:0.95rem;">Unregulated operators degrading bays</strong>
+              <p style="font-size:0.8rem;color:rgba(255,255,255,0.45);margin-top:4px;">Motorboats and bright lights destroying the bioluminescence itself</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div></div>
+    </div>
+  </div>
+</section>
+
+<!-- =================== SLIDE 4: MARKET =================== -->
+<section class="slide bg-gradient-2" id="slide-4">
+  <div class="slide-inner" style="text-align:center;">
+    <div class="tag reveal">Market Opportunity</div>
+    <h2 style="font-size:clamp(2rem,4vw,3rem);font-weight:800;letter-spacing:-1px;margin-bottom:8px;" class="reveal reveal-delay-1">
+      A <span class="text-cyan">$320M</span> market growing at <span class="text-cyan">18%</span>
+    </h2>
+    <p class="text-muted reveal reveal-delay-2" style="font-size:1rem;margin-bottom:8px;">Global bioluminescence tourism — the fastest-growing ecotourism niche</p>
+
+    <div class="metrics-grid reveal reveal-delay-3">
+      <div class="metric-card">
+        <div class="hero-number" style="font-size:2.5rem;">$374B</div>
+        <p>Global Ecotourism TAM</p>
+      </div>
+      <div class="metric-card">
+        <div class="hero-number" style="font-size:2.5rem;">$85M</div>
+        <p>Caribbean SAM</p>
+      </div>
+      <div class="metric-card">
+        <div class="hero-number" style="font-size:2.5rem;">$24M</div>
+        <p>Year 5 SOM Target</p>
+      </div>
+    </div>
+
+    <div class="reveal reveal-delay-4" style="margin-top:48px;">
+      <div class="bar-chart" style="max-width:600px;margin:0 auto;height:180px;">
+        <div class="bar-col">
+          <div class="bar bar-muted" style="height:15%"><span class="bar-val">$180M</span></div>
+          <div class="bar-label">2020</div>
+        </div>
+        <div class="bar-col">
+          <div class="bar bar-muted" style="height:25%"><span class="bar-val">$220M</span></div>
+          <div class="bar-label">2021</div>
+        </div>
+        <div class="bar-col">
+          <div class="bar bar-muted" style="height:35%"><span class="bar-val">$260M</span></div>
+          <div class="bar-label">2022</div>
+        </div>
+        <div class="bar-col">
+          <div class="bar bar-muted" style="height:50%"><span class="bar-val">$290M</span></div>
+          <div class="bar-label">2023</div>
+        </div>
+        <div class="bar-col">
+          <div class="bar bar-cyan" style="height:65%"><span class="bar-val">$320M</span></div>
+          <div class="bar-label">2024</div>
+        </div>
+        <div class="bar-col">
+          <div class="bar bar-cyan" style="height:80%;opacity:0.7"><span class="bar-val">$378M</span></div>
+          <div class="bar-label">2025</div>
+        </div>
+        <div class="bar-col">
+          <div class="bar bar-cyan" style="height:100%;opacity:0.5"><span class="bar-val">$446M</span></div>
+          <div class="bar-label">2026E</div>
+        </div>
+      </div>
+      <p style="font-size:0.7rem;color:rgba(255,255,255,0.25);margin-top:12px;">Global Bioluminescence Tourism Revenue (est.)</p>
+    </div>
+  </div>
+</section>
+
+<!-- =================== SLIDE 5: THE SOLUTION =================== -->
+<section class="slide" id="slide-5">
+  <div class="slide-bg-img overlay-dark">
+    <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=1920&q=80" alt="Kayaking tropical waters">
+  </div>
+  <div class="slide-inner" style="text-align:center;">
+    <div class="tag reveal">The Solution</div>
+    <h2 style="font-size:clamp(2.5rem,5vw,4rem);font-weight:800;letter-spacing:-2px;line-height:1.05;margin-bottom:40px;" class="reveal reveal-delay-1">
+      Three tools.<br><span class="text-gradient">One platform. Infinite glow.</span>
+    </h2>
+
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px;text-align:left;">
+      <div class="reveal reveal-delay-2" style="padding:36px 28px;background:rgba(255,255,255,0.05);border-radius:16px;border:1px solid rgba(255,255,255,0.08);backdrop-filter:blur(10px);">
+        <div style="font-size:2rem;margin-bottom:16px;">&#127758;</div>
+        <h3 style="font-size:1.15rem;font-weight:700;margin-bottom:8px;">Booking Platform</h3>
+        <p style="font-size:0.8rem;color:rgba(255,255,255,0.5);line-height:1.6;">Two-sided marketplace. Real-time glow forecasts. Instant booking. Auto-payouts.</p>
+      </div>
+      <div class="reveal reveal-delay-3" style="padding:36px 28px;background:rgba(255,255,255,0.05);border-radius:16px;border:1px solid rgba(255,255,255,0.08);backdrop-filter:blur(10px);">
+        <div style="font-size:2rem;margin-bottom:16px;">&#128225;</div>
+        <h3 style="font-size:1.15rem;font-weight:700;margin-bottom:8px;">Sentinel Sensor</h3>
+        <p style="font-size:0.8rem;color:rgba(255,255,255,0.5);line-height:1.6;">IoT buoy. Solar-powered. Measures 5 water parameters. Glow Score 1-10.</p>
+      </div>
+      <div class="reveal reveal-delay-4" style="padding:36px 28px;background:rgba(255,255,255,0.05);border-radius:16px;border:1px solid rgba(255,255,255,0.08);backdrop-filter:blur(10px);">
+        <div style="font-size:2rem;margin-bottom:16px;">&#127891;</div>
+        <h3 style="font-size:1.15rem;font-weight:700;margin-bottom:8px;">Certification</h3>
+        <p style="font-size:0.8rem;color:rgba(255,255,255,0.5);line-height:1.6;">40-hour programme. Conservation + safety + storytelling. Bronze to Gold tiers.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =================== SLIDE 6: BUSINESS MODEL =================== -->
+<section class="slide bg-gradient-3" id="slide-6">
+  <div class="slide-inner">
+    <div class="split-layout">
+      <div>
+        <div class="tag reveal">Business Model</div>
+        <h2 style="font-size:clamp(2rem,4vw,2.8rem);font-weight:800;letter-spacing:-1px;line-height:1.1;margin-bottom:16px;" class="reveal reveal-delay-1">
+          Four revenue streams.<br><span class="text-cyan">72% gross margin.</span>
+        </h2>
+        <div class="divider reveal reveal-delay-2"></div>
+        <div class="reveal reveal-delay-3" style="margin-top:24px;">
+          <div class="donut-container">
+            <div class="donut">
+              <div class="donut-inner">
+                <div class="hero-number">$4.9M</div>
+                <span>Year 3 Rev</span>
+              </div>
+            </div>
+            <div class="donut-legend">
+              <div class="legend-item"><div class="legend-dot" style="background:#00E5FF;"></div>Booking commissions (40%)</div>
+              <div class="legend-item"><div class="legend-dot" style="background:#00897B;"></div>Sentinel subscriptions (20%)</div>
+              <div class="legend-item"><div class="legend-dot" style="background:#F5E6C8;"></div>API licensing (18%)</div>
+              <div class="legend-item"><div class="legend-dot" style="background:rgba(255,255,255,0.1);"></div>Certification + other (12%)</div>
+              <div class="legend-item"><div class="legend-dot" style="background:rgba(255,255,255,0.05);"></div>Conservation premium (10%)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="reveal reveal-delay-2" style="display:flex;flex-direction:column;gap:4px;">
+          <div style="display:flex;justify-content:space-between;padding:20px 24px;background:rgba(255,255,255,0.03);border-radius:12px;margin-bottom:8px;">
+            <span style="color:rgba(255,255,255,0.6);font-size:0.9rem;">Avg. booking value</span>
+            <span class="accent" style="color:#00E5FF;font-weight:600;">$145</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;padding:20px 24px;background:rgba(255,255,255,0.03);border-radius:12px;margin-bottom:8px;">
+            <span style="color:rgba(255,255,255,0.6);font-size:0.9rem;">Take rate</span>
+            <span class="accent" style="color:#00E5FF;font-weight:600;">15%</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;padding:20px 24px;background:rgba(255,255,255,0.03);border-radius:12px;margin-bottom:8px;">
+            <span style="color:rgba(255,255,255,0.6);font-size:0.9rem;">CAC (Year 3)</span>
+            <span class="accent" style="color:#00E5FF;font-weight:600;">$8</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;padding:20px 24px;background:rgba(255,255,255,0.03);border-radius:12px;margin-bottom:8px;">
+            <span style="color:rgba(255,255,255,0.6);font-size:0.9rem;">LTV</span>
+            <span class="accent" style="color:#00E5FF;font-weight:600;">$87</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;padding:20px 24px;background:rgba(0,229,255,0.08);border-radius:12px;border:1px solid rgba(0,229,255,0.2);">
+            <span style="color:#fff;font-size:0.9rem;font-weight:600;">LTV:CAC Ratio</span>
+            <span class="accent" style="color:#00E5FF;font-weight:700;font-size:1.2rem;">10.9x</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =================== SLIDE 7: TRACTION / ROADMAP =================== -->
+<section class="slide bg-dark" id="slide-7">
+  <div class="slide-inner">
+    <div style="text-align:center;">
+      <div class="tag reveal">Roadmap</div>
+      <h2 style="font-size:clamp(2rem,4vw,2.8rem);font-weight:800;letter-spacing:-1px;margin-bottom:8px;" class="reveal reveal-delay-1">
+        Prove. Scale. <span class="text-cyan">Expand.</span>
+      </h2>
+    </div>
+
+    <div class="timeline">
+      <div class="timeline-phase reveal reveal-delay-1">
+        <div class="timeline-dot"></div>
+        <h4>Phase 1: Seed & Prove</h4>
+        <div class="phase-period">MONTHS 1-8</div>
+        <p>10 Sentinel buoys in Exuma. 25 certified operators. MVP platform. Target: 200 bookings/month.</p>
+      </div>
+      <div class="timeline-phase reveal reveal-delay-2">
+        <div class="timeline-dot" style="background:rgba(0,229,255,0.5);"></div>
+        <h4>Phase 2: Scale Bahamas</h4>
+        <div class="phase-period">MONTHS 9-18</div>
+        <p>Andros + Eleuthera + Long Island. 80+ operators. 30+ Sentinels. Resort API integrations. 1,500 bookings/mo.</p>
+      </div>
+      <div class="timeline-phase reveal reveal-delay-3">
+        <div class="timeline-dot" style="background:rgba(0,229,255,0.3);"></div>
+        <h4>Phase 3: Caribbean</h4>
+        <div class="phase-period">MONTHS 18-36</div>
+        <p>Puerto Rico, Jamaica, Cayman Islands. White-label for tourism boards. 8,000 bookings/month. $6.2M ARR.</p>
+      </div>
+    </div>
+
+    <div class="metrics-grid reveal reveal-delay-4" style="margin-top:48px;">
+      <div class="metric-card">
+        <div class="hero-number" style="font-size:2.2rem;">22</div>
+        <p>Months to breakeven</p>
+      </div>
+      <div class="metric-card">
+        <div class="hero-number" style="font-size:2.2rem;">$6.2M</div>
+        <p>Year 3 ARR</p>
+      </div>
+      <div class="metric-card">
+        <div class="hero-number" style="font-size:2.2rem;">4</div>
+        <p>Caribbean markets by Year 3</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =================== SLIDE 8: FINANCIAL PROJECTIONS =================== -->
+<section class="slide bg-gradient-2" id="slide-8">
+  <div class="slide-inner">
+    <div style="text-align:center;">
+      <div class="tag reveal">Financials</div>
+      <h2 style="font-size:clamp(2rem,4vw,2.8rem);font-weight:800;letter-spacing:-1px;margin-bottom:48px;" class="reveal reveal-delay-1">
+        Profitable by <span class="text-cyan">Month 26</span>
+      </h2>
+    </div>
+
+    <div class="reveal reveal-delay-2">
+      <div class="bar-chart" style="height:260px;max-width:800px;margin:0 auto;">
+        <div class="bar-col">
+          <div class="bar bar-cyan" style="height:8%"><span class="bar-val">$0.6M</span></div>
+          <div class="bar-label">Y1 Rev</div>
+        </div>
+        <div class="bar-col">
+          <div class="bar bar-sand" style="height:15%"><span class="bar-val" style="color:#F5E6C8;">$1.2M</span></div>
+          <div class="bar-label">Y1 OpEx</div>
+        </div>
+        <div class="bar-col" style="margin-left:20px;">
+          <div class="bar bar-cyan" style="height:27%"><span class="bar-val">$2.1M</span></div>
+          <div class="bar-label">Y2 Rev</div>
+        </div>
+        <div class="bar-col">
+          <div class="bar bar-sand" style="height:23%"><span class="bar-val" style="color:#F5E6C8;">$1.8M</span></div>
+          <div class="bar-label">Y2 OpEx</div>
+        </div>
+        <div class="bar-col" style="margin-left:20px;">
+          <div class="bar bar-cyan" style="height:62%"><span class="bar-val">$4.9M</span></div>
+          <div class="bar-label">Y3 Rev</div>
+        </div>
+        <div class="bar-col">
+          <div class="bar bar-sand" style="height:37%"><span class="bar-val" style="color:#F5E6C8;">$2.9M</span></div>
+          <div class="bar-label">Y3 OpEx</div>
+        </div>
+        <div class="bar-col" style="margin-left:20px;">
+          <div class="bar bar-cyan" style="height:100%"><span class="bar-val">$19.6M</span></div>
+          <div class="bar-label">Y5 Rev</div>
+        </div>
+        <div class="bar-col">
+          <div class="bar bar-sand" style="height:46%"><span class="bar-val" style="color:#F5E6C8;">$7.2M</span></div>
+          <div class="bar-label">Y5 OpEx</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:24px;justify-content:center;margin-top:20px;">
+        <div style="display:flex;align-items:center;gap:8px;font-size:0.75rem;color:rgba(255,255,255,0.4);"><div style="width:12px;height:12px;border-radius:3px;background:linear-gradient(180deg,#00E5FF,#00897B);"></div>Revenue</div>
+        <div style="display:flex;align-items:center;gap:8px;font-size:0.75rem;color:rgba(255,255,255,0.4);"><div style="width:12px;height:12px;border-radius:3px;background:linear-gradient(180deg,#F5E6C8,#c4a882);"></div>Operating Expenses</div>
+      </div>
+    </div>
+
+    <div class="metrics-grid reveal reveal-delay-3" style="margin-top:40px;">
+      <div class="metric-card">
+        <div class="hero-number" style="font-size:2.2rem;">72%</div>
+        <p>Gross margin</p>
+      </div>
+      <div class="metric-card">
+        <div class="hero-number" style="font-size:2.2rem;">$6.9M</div>
+        <p>Year 5 EBITDA</p>
+      </div>
+      <div class="metric-card">
+        <div class="hero-number" style="font-size:2.2rem;">35%</div>
+        <p>Net margin by Year 5</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =================== SLIDE 9: IMPACT =================== -->
+<section class="slide" id="slide-9">
+  <div class="slide-bg-img overlay-heavy">
+    <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1920&q=80" alt="Pristine beach">
+  </div>
+  <div class="slide-inner" style="text-align:center;">
+    <div class="tag reveal">Impact</div>
+    <h2 style="font-size:clamp(2rem,4vw,3rem);font-weight:800;letter-spacing:-1px;margin-bottom:48px;" class="reveal reveal-delay-1">
+      Profit <em style="font-style:italic;font-weight:400;color:rgba(255,255,255,0.5);">and</em> purpose. <span class="text-cyan">Measured.</span>
+    </h2>
+
+    <div class="metrics-grid reveal reveal-delay-2">
+      <div class="metric-card" style="background:rgba(0,229,255,0.06);">
+        <div class="hero-number" style="font-size:3rem;">2.5x</div>
+        <p>Operator income increase</p>
+      </div>
+      <div class="metric-card" style="background:rgba(0,229,255,0.06);">
+        <div class="hero-number" style="font-size:3rem;">30%</div>
+        <p>Fishing pressure reduced</p>
+      </div>
+      <div class="metric-card" style="background:rgba(0,229,255,0.06);">
+        <div class="hero-number" style="font-size:3rem;">$1.2M</div>
+        <p>Conservation funded (3yr)</p>
+      </div>
+    </div>
+
+    <div class="reveal reveal-delay-3" style="margin-top:40px;">
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <div class="hero-number" style="font-size:2rem;">120</div>
+          <p>Operators certified</p>
+        </div>
+        <div class="metric-card">
+          <div class="hero-number" style="font-size:2rem;">40</div>
+          <p>Mangrove acres restored</p>
+        </div>
+        <div class="metric-card">
+          <div class="hero-number" style="font-size:2rem;">80+</div>
+          <p>NPS Score target</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =================== SLIDE 10: TEAM =================== -->
+<section class="slide bg-gradient-1" id="slide-10">
+  <div class="slide-inner" style="text-align:center;">
+    <div class="tag reveal">The Team</div>
+    <h2 style="font-size:clamp(2rem,4vw,2.8rem);font-weight:800;letter-spacing:-1px;margin-bottom:8px;" class="reveal reveal-delay-1">
+      Built by people who <span class="text-cyan">know these waters.</span>
+    </h2>
+
+    <div class="team-grid">
+      <div class="team-card reveal reveal-delay-1">
+        <div class="team-avatar">MR</div>
+        <h4>Maya Russell</h4>
+        <p style="color:#00E5FF;font-size:0.7rem;margin-bottom:6px;">CEO & CO-FOUNDER</p>
+        <p>Ex-Booking.com, 8 yrs tourism tech. Bahamian-born. MBA, INSEAD.</p>
+      </div>
+      <div class="team-card reveal reveal-delay-2">
+        <div class="team-avatar">DK</div>
+        <h4>David Knowles</h4>
+        <p style="color:#00E5FF;font-size:0.7rem;margin-bottom:6px;">CTO & CO-FOUNDER</p>
+        <p>IoT architect, ex-Particle. Built sensor networks across 12 countries. MS EE, MIT.</p>
+      </div>
+      <div class="team-card reveal reveal-delay-3">
+        <div class="team-avatar">TR</div>
+        <h4>Tamara Rolle</h4>
+        <p style="color:#00E5FF;font-size:0.7rem;margin-bottom:6px;">HEAD OF COMMUNITY</p>
+        <p>Former fishing cooperative leader, Exuma. 15 yrs community organising in Out Islands.</p>
+      </div>
+      <div class="team-card reveal reveal-delay-4">
+        <div class="team-avatar">JP</div>
+        <h4>Dr. James Pinder</h4>
+        <p style="color:#00E5FF;font-size:0.7rem;margin-bottom:6px;">MARINE SCIENTIST</p>
+        <p>PhD Marine Biology, UMiami. Published 22 papers on dinoflagellate ecology.</p>
+      </div>
+    </div>
+
+    <div class="reveal reveal-delay-5" style="margin-top:40px;display:flex;gap:48px;justify-content:center;flex-wrap:wrap;">
+      <div style="text-align:center;">
+        <div class="accent" style="font-size:1.5rem;font-weight:700;color:#00E5FF;">3</div>
+        <div style="font-size:0.7rem;color:rgba(255,255,255,0.35);text-transform:uppercase;letter-spacing:1px;">Previous exits</div>
+      </div>
+      <div style="text-align:center;">
+        <div class="accent" style="font-size:1.5rem;font-weight:700;color:#00E5FF;">47</div>
+        <div style="font-size:0.7rem;color:rgba(255,255,255,0.35);text-transform:uppercase;letter-spacing:1px;">Combined years in domain</div>
+      </div>
+      <div style="text-align:center;">
+        <div class="accent" style="font-size:1.5rem;font-weight:700;color:#00E5FF;">100%</div>
+        <div style="font-size:0.7rem;color:rgba(255,255,255,0.35);text-transform:uppercase;letter-spacing:1px;">Bahamian founding team</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =================== SLIDE 11: THE ASK =================== -->
+<section class="slide bg-cyan-subtle" id="slide-11">
+  <div class="slide-inner">
+    <div style="text-align:center;">
+      <div class="tag reveal">The Ask</div>
+      <h2 style="font-size:clamp(2.5rem,5vw,4rem);font-weight:800;letter-spacing:-2px;margin-bottom:8px;" class="reveal reveal-delay-1">
+        <span class="text-gradient">$2.5M</span> Seed Round
+      </h2>
+      <p class="text-muted reveal reveal-delay-2" style="font-size:1rem;margin-bottom:0;">24 months runway to profitability</p>
+    </div>
+
+    <div class="ask-grid">
+      <div class="ask-card reveal reveal-delay-2">
+        <h3>Use of Funds</h3>
+        <div class="h-bar-chart">
+          <div class="h-bar-row">
+            <div class="h-bar-label">Engineering</div>
+            <div class="h-bar-track"><div class="h-bar-fill" style="width:40%;">40%</div></div>
+          </div>
+          <div class="h-bar-row">
+            <div class="h-bar-label">Community</div>
+            <div class="h-bar-track"><div class="h-bar-fill" style="width:20%;">20%</div></div>
+          </div>
+          <div class="h-bar-row">
+            <div class="h-bar-label">Marketing</div>
+            <div class="h-bar-track"><div class="h-bar-fill" style="width:18%;">18%</div></div>
+          </div>
+          <div class="h-bar-row">
+            <div class="h-bar-label">Hardware</div>
+            <div class="h-bar-track"><div class="h-bar-fill" style="width:12%;">12%</div></div>
+          </div>
+          <div class="h-bar-row">
+            <div class="h-bar-label">Ops & Legal</div>
+            <div class="h-bar-track"><div class="h-bar-fill" style="width:10%;">10%</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="ask-card reveal reveal-delay-3">
+        <h3>Key Milestones</h3>
+        <div class="ask-item">
+          <span>Month 4</span>
+          <span>MVP + 10 Sentinels live</span>
+        </div>
+        <div class="ask-item">
+          <span>Month 8</span>
+          <span>200 bookings/month</span>
+        </div>
+        <div class="ask-item">
+          <span>Month 14</span>
+          <span>3 islands, 80 operators</span>
+        </div>
+        <div class="ask-item">
+          <span>Month 18</span>
+          <span>Caribbean expansion begins</span>
+        </div>
+        <div class="ask-item">
+          <span>Month 22</span>
+          <span style="color:#00E5FF !important;font-weight:700;">Breakeven</span>
+        </div>
+        <div class="ask-item">
+          <span>Month 26</span>
+          <span style="color:#00E5FF !important;font-weight:700;">Profitable</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =================== SLIDE 12: LESSONS LEARNED =================== -->
+<section class="slide bg-gradient-1" id="slide-12">
+  <div class="slide-inner" style="text-align:center;">
+    <div class="tag reveal">Reflection</div>
+    <h2 style="font-size:clamp(2rem,4vw,3rem);font-weight:800;letter-spacing:-1px;margin-bottom:8px;" class="reveal reveal-delay-1">
+      Lessons Learned
+    </h2>
+    <p class="text-muted reveal reveal-delay-2" style="font-size:0.95rem;max-width:600px;margin:0 auto;">From a fictional otter dancing in glowing water to a viable social enterprise — here's what this journey revealed.</p>
+
+    <div class="lessons-grid">
+      <div class="lesson-item reveal reveal-delay-1">
+        <div class="lesson-num">01</div>
+        <div class="lesson-text"><strong>The best innovations start with wonder, not spreadsheets.</strong> A story about a dancing otter led to a real problem worth solving. Creative thinking unlocks opportunities that pure market analysis misses.</div>
+      </div>
+      <div class="lesson-item reveal reveal-delay-2">
+        <div class="lesson-num">02</div>
+        <div class="lesson-text"><strong>Constraints breed clarity.</strong> Five random parameters (country, fruit, animal, action, bioluminescence) forced unexpected connections. The Bahamas + bioluminescence pairing revealed a genuine market gap we'd never have found by starting with "what's profitable."</div>
+      </div>
+      <div class="lesson-item reveal reveal-delay-3">
+        <div class="lesson-num">03</div>
+        <div class="lesson-text"><strong>The richest data moats come from the physical world.</strong> GlowTide's competitive advantage isn't code — it's proprietary environmental data from Sentinel sensors. Software is replicable; a real-time bioluminescence dataset is not.</div>
+      </div>
+      <div class="lesson-item reveal reveal-delay-4">
+        <div class="lesson-num">04</div>
+        <div class="lesson-text"><strong>Community trust is a prerequisite, not a feature.</strong> A B-Corp structure and local co-ownership aren't "nice-to-haves" — they're the foundation. Without community buy-in, the platform has no supply side, and the venture collapses.</div>
+      </div>
+      <div class="lesson-item reveal reveal-delay-5">
+        <div class="lesson-num">05</div>
+        <div class="lesson-text"><strong>Impact and profit are not trade-offs — they're multipliers.</strong> Every conservation dollar strengthens the ecosystem that drives revenue. Every operator income increase builds loyalty that reduces churn. The virtuous cycle is the business model.</div>
+      </div>
+      <div class="lesson-item reveal reveal-delay-5">
+        <div class="lesson-num">06</div>
+        <div class="lesson-text"><strong>Prototype everything — especially belief.</strong> A Sentinel buoy BOM and a platform wireframe make the vision tangible. Investors don't fund ideas; they fund proof that you've thought through the hard parts. Specificity builds credibility.</div>
+      </div>
+      <div class="lesson-item reveal reveal-delay-6">
+        <div class="lesson-num">07</div>
+        <div class="lesson-text"><strong>The light was always there.</strong> Like the bioluminescence beneath the surface, the most valuable opportunities are often hidden in plain sight — waiting for someone to look at familiar things with fresh eyes and the courage to dance.</div>
+      </div>
+    </div>
+
+    <div class="reveal reveal-delay-6" style="margin-top:60px;">
+      <p style="font-family:'Plus Jakarta Sans',sans-serif;font-size:1.3rem;font-weight:700;margin-bottom:8px;">
+        Glow<span class="text-cyan">Tide</span>
+      </p>
+      <p class="text-muted" style="font-size:0.85rem;">hello@glowtide.com &middot; glowtide.com</p>
+      <p class="text-muted" style="font-size:0.7rem;margin-top:16px;">Presented to YCombinator &middot; Techstars &middot; Dogpatch Labs &middot; BlackRock Capital</p>
+    </div>
+  </div>
+</section>
+
+<script>
+// Build navigation dots
+const slides = document.querySelectorAll('.slide');
+const nav = document.getElementById('deckNav');
+const counter = document.getElementById('slideCounter');
+
+slides.forEach((s, i) => {
+  const a = document.createElement('a');
+  a.href = '#slide-' + (i + 1);
+  a.textContent = (i + 1);
+  nav.appendChild(a);
+});
+
+// Track active slide
+const navDots = nav.querySelectorAll('a');
+const observerOpts = { threshold: 0.4 };
+const slideObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const idx = Array.from(slides).indexOf(entry.target);
+      navDots.forEach(d => d.classList.remove('active'));
+      if (navDots[idx]) navDots[idx].classList.add('active');
+      counter.textContent = String(idx + 1).padStart(2, '0') + ' / ' + String(slides.length).padStart(2, '0');
+    }
+  });
+}, observerOpts);
+slides.forEach(s => slideObserver.observe(s));
+
+// Progressive reveal on scroll
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('show');
+    }
+  });
+}, { threshold: 0.15, rootMargin: '0px 0px -30px 0px' });
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+// Keyboard navigation
+document.addEventListener('keydown', (e) => {
+  const current = Array.from(slides).findIndex(s => {
+    const rect = s.getBoundingClientRect();
+    return rect.top >= -100 && rect.top < window.innerHeight / 2;
+  });
+  if (e.key === 'ArrowDown' || e.key === ' ' || e.key === 'PageDown') {
+    e.preventDefault();
+    if (current < slides.length - 1) slides[current + 1].scrollIntoView({ behavior: 'smooth' });
+  }
+  if (e.key === 'ArrowUp' || e.key === 'PageUp') {
+    e.preventDefault();
+    if (current > 0) slides[current - 1].scrollIntoView({ behavior: 'smooth' });
+  }
+});
+</script>
+</body>
+</html>
